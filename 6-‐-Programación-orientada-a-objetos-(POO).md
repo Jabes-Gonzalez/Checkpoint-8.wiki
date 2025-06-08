@@ -6,20 +6,23 @@ La Programación Orientada a Objetos (POO) es un paradigma de programación que 
 
 * Objeto: Es una instancia concreta de una clase. Si la clase es el plano, el objeto es el producto real. Por ejemplo, un coche rojo marca Toyota creado a partir de la clase Coche.
 
-###### Ejemplo básico en pseudocódigo:
-```Python
-class Coche:
-    def __init__(self, marca, modelo):
-        self.marca = marca
-        self.modelo = modelo
+###### Ejemplo 
+```JS
+class Persona {
+  constructor(nombre, edad) {
+    this.nombre = nombre;
+    this.edad = edad;
+  }
+  saludar() {
+    console.log(`Hola, mi nombre es ${this.nombre} y tengo ${this.edad} años.`);
+  }
+}
 
-    def mostrar_informacion(self):
-        print(f"Coche: {self.marca} {self.modelo}")
-
-mi_coche = Coche("Toyota", "Corolla")
-mi_coche.mostrar_informacion()  # Coche: Toyota Corolla
+const juan = new Persona("Juan", 25);
+juan.saludar(); // Hola, mi nombre es Juan y tengo 25 años.
 ```
-En JavaScript, la sintaxis es similar usando la palabra clave class.
+* ```constructor```: Método especial para inicializar nuevas instancias.
+* ```this```: Referencia al objeto actual.
 
 ###### Atributos y Métodos
 * Atributos: Son las propiedades o datos que describen el estado de un objeto (ej: color, velocidad).
@@ -28,6 +31,26 @@ En JavaScript, la sintaxis es similar usando la palabra clave class.
 ### Los Cuatro Pilares de la POO
 ###### Encapsulamiento
 Permite ocultar los detalles internos de un objeto, exponiendo solo lo necesario. Esto protege los datos y controla el acceso mediante métodos públicos y privados.
+En JavaScript moderno, se puede usar el prefijo # para declarar propiedades privadas:
+```JS
+class CuentaBancaria {
+  #saldo;
+  constructor(saldoInicial) {
+    this.#saldo = saldoInicial;
+  }
+  depositar(cantidad) {
+    this.#saldo += cantidad;
+  }
+  mostrarSaldo() {
+    console.log(`Saldo: ${this.#saldo}`);
+  }
+}
+
+const cuenta = new CuentaBancaria(1000);
+cuenta.depositar(500);
+cuenta.mostrarSaldo(); // Saldo: 1500
+// cuenta.#saldo; // Error: propiedad privada
+```
 
 ###### Beneficios:
 * Protección de datos.
@@ -41,12 +64,41 @@ Consiste en identificar y modelar solo los aspectos esenciales de un objeto, ocu
 Permite crear nuevas clases basadas en otras existentes, reutilizando y extendiendo sus atributos y métodos. Facilita la reutilización de código y la creación de jerarquías lógicas.
 
 Ejemplo:
+```JS
+class Animal {
+  constructor(nombre) {
+    this.nombre = nombre;
+  }
+  hacerSonido() {
+    console.log("El animal hace un sonido.");
+  }
+}
 
-* Clase base: ```Vehiculo```
-* Clase derivada: ```Coche``` hereda de ```Vehiculo```
+class Perro extends Animal {
+  hacerSonido() {
+    console.log(`${this.nombre} ladra: ¡Guau, guau!`);
+  }
+}
+
+const miPerro = new Perro("Rex");
+miPerro.hacerSonido(); // Rex ladra: ¡Guau, guau!
+```
+* ```extends```: Indica que Perro hereda de Animal.
+* Sobrescritura de métodos para polimorfismo.
 
 ###### Polimorfismo
 Es la capacidad de los objetos de diferentes clases relacionadas por herencia de responder de manera distinta al mismo mensaje o método. Permite que un mismo método tenga comportamientos diferentes según el objeto que lo invoque.
+###### Ejemplo
+```JS
+class Gato extends Animal {
+  hacerSonido() {
+    console.log(`${this.nombre} maulla: ¡Miau, miau!`);
+  }
+}
+
+const gato = new Gato("Michi");
+gato.hacerSonido(); // Michi maulla: ¡Miau, miau!
+```
 
 ### Componentes Fundamentales
 * Clases: Plantillas para crear objetos; definen atributos y métodos.
